@@ -22,7 +22,7 @@ export default function AdminSettings() {
   async function reset() {
     if (!window.confirm(t('admin.confirmReset'))) return;
     await repo.resetDemoData();
-    window.location.href = '/';
+    window.location.hash = '#/'; window.location.reload();
   }
   if (loading) return <Spinner />;
   if (error || !data) return <ErrorState message={errText(error)} onRetry={reload} />;
