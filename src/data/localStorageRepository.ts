@@ -28,6 +28,18 @@ const RENAMED_ACCOUNTS: Record<string, string> = {
 };
 const RENAMED_NAMES: Record<string, string> = { 'Demo Admin': 'Admin', 'Demo Gate Staff': 'Gate Staff', 'Demo Customer': 'Visitor' };
 
+/** Older seeds labelled destination info as demo content; strip that wording from stored copies. */
+function cleanText(v: string): string {
+  return v
+    .replace(/^Demo info: /, '')
+    .replace(/^معلومات تجريبية: /, '')
+    .replace(/separate demo ticket/g, 'separate ticket')
+    .replace(/this demo ticket/g, 'this ticket')
+    .replace(/منفصلة \(تجريبية\)\./g, 'منفصلة.')
+    .replace(/هذه التذكرة التجريبية/g, 'هذه التذكرة');
+}
+const TEXT_FIELDS = ['description_en', 'description_ar', 'history_en', 'history_ar', 'visiting_info_en', 'visiting_info_ar', 'location_en', 'location_ar'] as const;
+
 function migrate(db: SeedDb): boolean {
   let changed = false;
   for (const u of db.auth_users) {
@@ -39,6 +51,15 @@ function migrate(db: SeedDb): boolean {
     if (e) { p.email = e; changed = true; }
     const n = p.full_name ? RENAMED_NAMES[p.full_name] : undefined;
     if (n) { p.full_name = n; changed = true; }
+  }
+  for (const d of db.destinations) {
+    const row = d as unknown as Record<string, string | null>;
+    for (const k of TEXT_FIELDS) {
+      const v = row[k];
+      if (typeof v !== 'string') continue;
+      const c = cleanText(v);
+      if (c !== v) { row[k] = c; changed = true; }
+    }
   }
   return changed;
 }
