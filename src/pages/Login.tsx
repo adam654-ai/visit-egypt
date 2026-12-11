@@ -3,7 +3,6 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../context/I18nContext';
 import { useErrorText } from '../hooks/useErrorText';
-import { DEMO_ACCOUNTS } from '../data/seed';
 import { Notice } from '../components/States';
 
 export default function Login() {
@@ -36,15 +35,6 @@ export default function Login() {
         <button className="btn-gold w-full" disabled={busy}>{busy ? t('common.loading') : t('nav.signIn')}</button>
         <p className="text-center text-sm text-mute">{t('auth.noAccount')} <Link to="/register" state={{ from }} className="text-gold hover:underline">{t('nav.signUp')}</Link></p>
       </form>
-      <div className="card mt-5 space-y-2 p-4 text-sm">
-        <p className="font-semibold text-gold">{t('auth.demoAccounts')}</p>
-        <p className="text-xs text-mute">{t('auth.demoAccountsNote')}</p>
-        {(['customer', 'staff', 'admin'] as const).map((r) => (
-          <button key={r} type="button" disabled={busy} onClick={() => go(DEMO_ACCOUNTS[r].email, DEMO_ACCOUNTS[r].password)} className="flex w-full items-center justify-between rounded-lg border border-line px-3 py-2 text-start hover:border-gold">
-            <span>{t(`role.${r}`)}</span><span className="text-xs text-mute" dir="ltr">{DEMO_ACCOUNTS[r].email}</span>
-          </button>
-        ))}
-      </div>
     </div>
   );
 }

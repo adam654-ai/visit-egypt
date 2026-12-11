@@ -3,7 +3,7 @@ import { repo } from '../../data';
 import { useAsync } from '../../hooks/useAsync';
 import { useErrorText } from '../../hooks/useErrorText';
 import { useI18n } from '../../context/I18nContext';
-import { ErrorState, Notice, Spinner } from '../../components/States';
+import { ErrorState, Spinner } from '../../components/States';
 
 export default function AdminDashboard() {
   const { t, l, money, num, date } = useI18n();
@@ -21,7 +21,6 @@ export default function AdminDashboard() {
   ];
   return (
     <div className="space-y-6">
-      <Notice kind="warn">{t('admin.revenueNote')}</Notice>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {cards.map((c) => <div key={c.k} className="card p-4"><p className="text-xs text-mute">{t(c.k)}</p><p className="mt-1 font-display text-2xl text-gold">{c.v}</p></div>)}
       </div>

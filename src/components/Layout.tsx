@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../context/I18nContext';
-import { DemoBanner } from './DemoBanner';
 import { APP_NAME } from '../config/app';
 
 function Logo() {
@@ -34,7 +33,6 @@ export function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <DemoBanner />
       <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
           <Logo />
@@ -79,7 +77,6 @@ export function Layout() {
       <main className="flex-1"><Outlet /></main>
       <footer className="border-t border-line bg-card/50 px-4 py-8 text-center text-xs text-mute">
         <p className="font-display text-lg text-gold">{t('app.tagline')}</p>
-        <p className="mt-2">{t('demo.footer')}</p>
       </footer>
     </div>
   );

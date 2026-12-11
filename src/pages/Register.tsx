@@ -42,7 +42,6 @@ export default function Register() {
           <div><label className="label" htmlFor="pw2">{t('auth.confirmPassword')}</label><input id="pw2" type="password" required minLength={6} className="input" value={f.confirm} onChange={set('confirm')} autoComplete="new-password" /></div>
         </div>
         {err && <Notice kind="bad">{err}</Notice>}
-        <Notice kind="info">{t('auth.demoNote')}</Notice>
         <button className="btn-gold w-full" disabled={busy}>{busy ? t('common.loading') : t('nav.signUp')}</button>
         <p className="text-center text-sm text-mute">{t('auth.haveAccount')} <Link to="/login" state={{ from }} className="text-gold hover:underline">{t('nav.signIn')}</Link></p>
       </form>

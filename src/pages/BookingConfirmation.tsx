@@ -38,7 +38,6 @@ export default function BookingConfirmation() {
         <div><p className="text-mute">{t('booking.tickets')}</p><p className="font-medium">{b.tickets.length}</p></div>
         <div className="sm:col-span-2"><p className="text-mute">{t('booking.payment')}</p><p className="font-medium">{pay ? <>{t('booking.simulatedPaid')} · {pay.paid_at && dateTime(pay.paid_at)}</> : t('booking.notPaid')}</p></div>
       </div>
-      <div className="mb-6"><Notice kind="warn">{t('demo.noRealBooking')}</Notice></div>
 
       <h2 className="mb-3 font-display text-2xl">{t('booking.yourTickets')}</h2>
       <div className="grid gap-4 md:grid-cols-2">{b.tickets.map((tk, i) => <TicketCard key={tk.id} booking={b} ticket={tk} index={i + 1} />)}</div>

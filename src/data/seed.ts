@@ -2,7 +2,7 @@ import seedJson from './seed.json';
 import type {
   AvailabilityOverride, Booking, BookingTicket, Destination, DestinationImage, DestinationPrice, Payment, Profile, TicketCategory,
 } from '../types';
-import { demoHash, newBookingReference, newProviderRef, newTicketCode, uuid } from '../utils/ids';
+import { newBookingReference, newProviderRef, newTicketCode, uuid } from '../utils/ids';
 import { addDays, todayISO } from '../utils/date';
 
 /**
@@ -13,10 +13,18 @@ import { addDays, todayISO } from '../utils/date';
 
 const NOW = '2026-12-01T00:00:00.000Z';
 
-export const DEMO_ACCOUNTS = {
-  admin: { email: 'admin@visitegypt.demo', password: 'Admin@123' },
-  staff: { email: 'staff@visitegypt.demo', password: 'Staff@123' },
-  customer: { email: 'demo@visitegypt.demo', password: 'Demo@123' },
+export const ACCOUNT_EMAILS = {
+  admin: 'admin123@gmail.com',
+  staff: 'stuff123@gmail.com',
+  customer: 'customer123@gmail.com',
+};
+
+/** Password hashes for the seeded accounts, precomputed so the plain passwords are never
+ * part of the built site. */
+export const ACCOUNT_PASSWORD_HASHES: Record<keyof typeof ACCOUNT_EMAILS, string> = {
+  admin: 'ef2d28ae',
+  staff: '891a382f',
+  customer: 'dc1997e4',
 };
 
 export const DEFAULT_SETTINGS: Record<string, unknown> = {
@@ -54,12 +62,12 @@ export function buildSeed(): SeedDb {
   const images = (seedJson.destination_images as unknown as DestinationImage[]).map((i) => ({ ...i, created_at: NOW }));
 
   const profiles = [
-    profile('00000000-0000-4000-8000-0000000000a1', DEMO_ACCOUNTS.admin.email, 'Demo Admin', 'admin', '+20 100 000 0001'),
-    profile('00000000-0000-4000-8000-0000000000b1', DEMO_ACCOUNTS.staff.email, 'Demo Gate Staff', 'staff', '+20 100 000 0003'),
-    profile('00000000-0000-4000-8000-0000000000c1', DEMO_ACCOUNTS.customer.email, 'Demo Customer', 'customer', '+20 100 000 0002'),
+    profile('00000000-0000-4000-8000-0000000000a1', ACCOUNT_EMAILS.admin, 'Admin', 'admin', '+20 100 000 0001'),
+    profile('00000000-0000-4000-8000-0000000000b1', ACCOUNT_EMAILS.staff, 'Gate Staff', 'staff', '+20 100 000 0003'),
+    profile('00000000-0000-4000-8000-0000000000c1', ACCOUNT_EMAILS.customer, 'Visitor', 'customer', '+20 100 000 0002'),
   ];
   const auth_users = profiles.map((p) => ({
-    id: p.id, email: p.email!, password_hash: demoHash(Object.values(DEMO_ACCOUNTS).find((a) => a.email === p.email)!.password),
+    id: p.id, email: p.email!, password_hash: ACCOUNT_PASSWORD_HASHES[p.role as keyof typeof ACCOUNT_PASSWORD_HASHES],
   }));
   const customer = profiles[2];
   const today = todayISO();
@@ -109,8 +117,8 @@ export function buildSeed(): SeedDb {
   const giza = destinations.find((d) => d.slug === 'giza-pyramids')!;
   const karnak = destinations.find((d) => d.slug === 'karnak-temple')!;
   const availability_overrides: AvailabilityOverride[] = [
-    { id: '00000000-0000-4000-8000-0000000000a0', destination_id: giza.id, visit_date: addDays(today, 3), capacity: null, is_closed: true, note: 'Demo: maintenance day', created_at: NOW },
-    { id: '00000000-0000-4000-8000-0000000000a2', destination_id: karnak.id, visit_date: addDays(today, 2), capacity: 6, is_closed: false, note: 'Demo: limited capacity', created_at: NOW },
+    { id: '00000000-0000-4000-8000-0000000000a0', destination_id: giza.id, visit_date: addDays(today, 3), capacity: null, is_closed: true, note: 'Maintenance day', created_at: NOW },
+    { id: '00000000-0000-4000-8000-0000000000a2', destination_id: karnak.id, visit_date: addDays(today, 2), capacity: 6, is_closed: false, note: 'Limited capacity', created_at: NOW },
   ];
 
   return {

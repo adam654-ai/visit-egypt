@@ -20,10 +20,37 @@ const nowISO = () => new Date().toISOString();
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 const dedupe = <T,>(arr: T[]) => arr;
 
+/** The seeded account emails changed; browsers that already hold the old seed get them renamed in place. */
+const RENAMED_ACCOUNTS: Record<string, string> = {
+  'admin@visitegypt.demo': 'admin123@gmail.com',
+  'staff@visitegypt.demo': 'stuff123@gmail.com',
+  'demo@visitegypt.demo': 'customer123@gmail.com',
+};
+const RENAMED_NAMES: Record<string, string> = { 'Demo Admin': 'Admin', 'Demo Gate Staff': 'Gate Staff', 'Demo Customer': 'Visitor' };
+
+function migrate(db: SeedDb): boolean {
+  let changed = false;
+  for (const u of db.auth_users) {
+    const e = RENAMED_ACCOUNTS[u.email];
+    if (e) { u.email = e; changed = true; }
+  }
+  for (const p of db.profiles) {
+    const e = p.email ? RENAMED_ACCOUNTS[p.email] : undefined;
+    if (e) { p.email = e; changed = true; }
+    const n = p.full_name ? RENAMED_NAMES[p.full_name] : undefined;
+    if (n) { p.full_name = n; changed = true; }
+  }
+  return changed;
+}
+
 function load(): SeedDb {
   try {
     const raw = localStorage.getItem(DB_KEY);
-    if (raw) return JSON.parse(raw) as SeedDb;
+    if (raw) {
+      const db = JSON.parse(raw) as SeedDb;
+      if (migrate(db)) save(db);
+      return db;
+    }
   } catch { /* corrupted: reseed below */ }
   const fresh = buildSeed();
   localStorage.setItem(DB_KEY, JSON.stringify(fresh));
@@ -314,7 +341,7 @@ export class LocalStorageRepository implements VisitEgyptRepository {
     return wait(() => tx((db) => {
       expireStale(db);
       const u = requireUser(db);
-      if (!setting<boolean>(db, 'demo_payments_enabled')) throw new RepoError('payments_disabled', 'Demo payments are disabled');
+      if (!setting<boolean>(db, 'demo_payments_enabled')) throw new RepoError('payments_disabled', 'Online payments are disabled');
       const b = db.bookings.find((x) => x.id === bookingId && x.user_id === u.id);
       if (!b) throw new RepoError('not_found', 'Booking not found');
       if (b.status === 'expired') throw new RepoError('hold_expired', 'The booking hold expired, please book again');

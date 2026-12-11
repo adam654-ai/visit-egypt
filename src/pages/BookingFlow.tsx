@@ -175,7 +175,6 @@ export default function BookingFlow() {
               {count === 0 && <li className="text-mute">{t('book.noTickets')}</li>}
             </ul>
             <div className="flex items-center justify-between border-t border-line pt-3"><span className="text-mute">{t('book.total')}</span><span className="font-display text-2xl text-gold" aria-live="polite">{money(total)}</span></div>
-            <p className="text-xs text-mute">{t('demo.priceNote')}</p>
           </div>
         </aside>
       </div>

@@ -128,7 +128,7 @@ export default function AdminDestinations() {
               <p className="mt-1 text-xs text-mute">{t('admin.imagesHint')}</p>
             </div>
             <div>
-              <h3 className="mb-2 text-sm font-semibold text-gold">{t('dest.prices')} (EGP, {t('demo.badge')})</h3>
+              <h3 className="mb-2 text-sm font-semibold text-gold">{t('dest.prices')} (EGP)</h3>
               <div className="grid gap-2 sm:grid-cols-2">
                 {catList.map((c) => {
                   const p = form.prices[c.id] ?? { price: 0, is_active: false };

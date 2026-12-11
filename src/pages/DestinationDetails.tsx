@@ -78,7 +78,6 @@ export default function DestinationDetails() {
                   {prices.map((p) => <li key={p.id} className="flex items-center justify-between py-2"><span>{l(p.category, 'name')}</span><span className="font-semibold text-gold">{money(p.price, p.currency)}</span></li>)}
                 </ul>
               )}
-              <p className="mt-2 text-xs text-mute">{t('demo.priceNote')}</p>
             </div>
             <div>
               <h3 className="mb-2 text-sm font-semibold text-gold">{t('dest.availableDates')}</h3>
@@ -98,7 +97,6 @@ export default function DestinationDetails() {
               )}
             </div>
             <Link to={`/book/${dest.slug}`} className="btn-gold w-full">{t('dest.bookNow')}</Link>
-            <Notice kind="info">{t('demo.bookNote')}</Notice>
           </div>
         </aside>
       </div>
