@@ -1,0 +1,1 @@
+import{g as e,t,v as n}from"./index-CUpjZOcA.js";var r=n();function i({status:n}){let{t:i}=e();return(0,r.jsx)(`span`,{className:`chip ${t[n]}`,children:i(`status.${n}`)})}export{i as t};
