@@ -47,8 +47,8 @@ export interface VisitEgyptRepository {
 
   /* customer bookings */
   createBooking(input: CreateBookingInput): Promise<CreateBookingResult>;
-  /** Simulated payment. In Supabase: pay_booking_demo() for success; failures come from a provider webhook later. */
-  payBookingDemo(bookingId: string, scenario: 'success' | 'failure'): Promise<{ status: 'succeeded' | 'failed'; payment: Payment; failure_reason?: string }>;
+  /** Wallet payment. In Supabase: pay_booking_demo() for success; declines come from a provider webhook later. */
+  payBookingDemo(bookingId: string, wallet: { provider: string; phone: string }): Promise<{ status: 'succeeded' | 'failed'; payment: Payment; failure_code?: string }>;
   cancelPendingBooking(bookingId: string): Promise<void>;
   listMyBookings(): Promise<BookingFull[]>;
   getBooking(bookingId: string): Promise<BookingFull | null>;

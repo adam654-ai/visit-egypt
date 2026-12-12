@@ -32,9 +32,7 @@ const ar: Record<string, string> = {
   'book.yourDetails': 'بياناتك', 'book.review': 'راجع حجزك', 'book.reviewNote': 'الخطوة التالية الدفع. نحتفظ بتذاكرك لدقائق أثناء الدفع.',
   'book.destination': 'الوجهة', 'book.visitDate': 'تاريخ الزيارة', 'book.summary': 'الملخص', 'book.noTickets': 'لم تختر تذاكر', 'book.total': 'الإجمالي', 'book.toPayment': 'المتابعة إلى الدفع',
   'pay.title': 'الدفع',
-  'pay.holdLeft': 'التذاكر محجوزة لمدة', 'pay.scenario': 'نتيجة الدفع',
-  'pay.scenario.success': 'دفع ناجح', 'pay.scenario.success.hint': 'يتم تأكيد الحجز وإصدار تذاكر برموز QR.',
-  'pay.scenario.failure': 'دفع فاشل', 'pay.scenario.failure.hint': 'يتم رفض الدفع ويبقى الحجز غير مدفوع لتعيد المحاولة أو تلغيه.', 'pay.payBtn': 'ادفع {amount}', 'pay.processing': 'جاري معالجة الدفع...',
+  'pay.holdLeft': 'التذاكر محجوزة لمدة', 'pay.payBtn': 'ادفع {amount}', 'pay.processing': 'جاري معالجة الدفع...',
   'pay.tryAgain': 'حاول مرة أخرى', 'pay.cancelBooking': 'إلغاء الحجز', 'pay.cancelled': 'تم إلغاء هذا الحجز.', 'pay.bookAgain': 'احجز من جديد',
   'pay.failedTitle': 'فشل الدفع.', 'pay.failedText': 'لم يتم خصم أي مبلغ. يمكنك إعادة المحاولة أو إلغاء الحجز.',
   'pay.status.pending': 'قيد الانتظار', 'pay.status.succeeded': 'ناجح', 'pay.status.failed': 'فاشل', 'pay.status.refunded': 'مسترد',
@@ -92,5 +90,10 @@ const ar: Record<string, string> = {
   'pay.badPhone': 'أدخل رقم موبايل مصري صحيح: 11 رقم ويبدأ بـ 01.',
   'booking.notOfficial': 'هذه ليست تذاكر دخول رسمية ولا يمكن استخدامها للدخول.',
   'ticket.notOfficial': 'ليست تذكرة رسمية.',
+  'pay.decline.wallet_not_registered': 'رقم المحفظة غير مسجل لدى مقدم الخدمة.',
+  'pay.decline.insufficient_balance': 'رصيد المحفظة لا يكفي لإتمام هذا الدفع.',
+  'pay.decline.daily_limit': 'المحفظة وصلت إلى الحد اليومي للدفع.',
+  'pay.decline.wallet_blocked': 'المحفظة موقوفة من مقدم الخدمة.',
+  'pay.decline.declined': 'تم رفض الدفع من مقدم الخدمة.',
 };
 export default ar;

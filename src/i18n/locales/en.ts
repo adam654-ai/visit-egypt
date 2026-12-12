@@ -32,9 +32,7 @@ const en: Record<string, string> = {
   'book.yourDetails': 'Your details', 'book.review': 'Review your booking', 'book.reviewNote': 'Next step is payment. Your tickets are held for a few minutes while you pay.',
   'book.destination': 'Destination', 'book.visitDate': 'Visit date', 'book.summary': 'Summary', 'book.noTickets': 'No tickets selected', 'book.total': 'Total', 'book.toPayment': 'Continue to payment',
   'pay.title': 'Payment',
-  'pay.holdLeft': 'Tickets held for', 'pay.scenario': 'Payment result',
-  'pay.scenario.success': 'Successful payment', 'pay.scenario.success.hint': 'The booking is confirmed and tickets with QR codes are issued.',
-  'pay.scenario.failure': 'Failed payment', 'pay.scenario.failure.hint': 'The payment is declined. The booking stays unpaid so you can retry or cancel.', 'pay.payBtn': 'Pay {amount}', 'pay.processing': 'Processing payment...',
+  'pay.holdLeft': 'Tickets held for', 'pay.payBtn': 'Pay {amount}', 'pay.processing': 'Processing payment...',
   'pay.tryAgain': 'Try again', 'pay.cancelBooking': 'Cancel booking', 'pay.cancelled': 'This booking was cancelled.', 'pay.bookAgain': 'Book again',
   'pay.failedTitle': 'Payment failed.', 'pay.failedText': 'No money was deducted. You can retry or cancel the booking.',
   'pay.status.pending': 'Pending', 'pay.status.succeeded': 'Succeeded', 'pay.status.failed': 'Failed', 'pay.status.refunded': 'Refunded',
@@ -92,5 +90,10 @@ const en: Record<string, string> = {
   'pay.badPhone': 'Enter a valid Egyptian mobile number: 11 digits starting with 01.',
   'booking.notOfficial': 'These are not official entry tickets and cannot be used for entry.',
   'ticket.notOfficial': 'Not an official ticket.',
+  'pay.decline.wallet_not_registered': 'This wallet number is not registered with the provider.',
+  'pay.decline.insufficient_balance': 'There is not enough balance in this wallet.',
+  'pay.decline.daily_limit': 'This wallet has reached its daily payment limit.',
+  'pay.decline.wallet_blocked': 'This wallet is suspended by the provider.',
+  'pay.decline.declined': 'The payment was declined by the provider.',
 };
 export default en;

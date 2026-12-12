@@ -5,7 +5,6 @@ import { useAsync } from '../hooks/useAsync';
 import { useErrorText } from '../hooks/useErrorText';
 import { useI18n } from '../context/I18nContext';
 import { EmptyState, ErrorState, Notice, Spinner } from '../components/States';
-import type { PaymentScenario } from '../types';
 import { EGYPT_MOBILE_RE, WALLET_PROVIDERS } from '../config/app';
 
 function useCountdown(iso: string | null | undefined) {
@@ -26,7 +25,6 @@ export default function Checkout() {
   const errText = useErrorText();
   const nav = useNavigate();
   const { data: b, loading, error, reload } = useAsync(() => repo.getBooking(bookingId), [bookingId]);
-  const [scenario, setScenario] = useState<PaymentScenario>('success');
   const [provider, setProvider] = useState<string>(WALLET_PROVIDERS[0]);
   const [phone, setPhone] = useState('');
   const [busy, setBusy] = useState(false);
@@ -52,9 +50,9 @@ export default function Checkout() {
     if (!EGYPT_MOBILE_RE.test(phone)) { setErr(t('pay.badPhone')); return; }
     setBusy(true); setErr(''); setFail(null);
     try {
-      const r = await repo.payBookingDemo(b.id, scenario);
+      const r = await repo.payBookingDemo(b.id, { provider, phone });
       if (r.status === 'succeeded') nav(`/booking/${b.id}`, { replace: true });
-      else { setFail(r.failure_reason ?? 'Payment failed'); setBusy(false); }
+      else { setFail(r.failure_code ?? 'declined'); setBusy(false); }
     } catch (e) { setErr(errText(e)); setBusy(false); reload(); }
   }
   async function cancel() {
@@ -93,18 +91,9 @@ export default function Checkout() {
                   <p className="mt-1 text-xs text-mute">{t('pay.phoneHint')}</p>
                 </div>
               </div>
-              <fieldset className="space-y-2">
-                <legend className="mb-1 text-sm font-semibold text-gold">{t('pay.scenario')}</legend>
-                {(['success', 'failure'] as const).map((s) => (
-                  <label key={s} className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 ${scenario === s ? 'border-gold bg-gold/5' : 'border-line'}`}>
-                    <input type="radio" name="scenario" className="mt-1 accent-[#D6B46A]" checked={scenario === s} onChange={() => setScenario(s)} disabled={busy} />
-                    <span><span className="block text-sm font-medium">{t(`pay.scenario.${s}`)}</span><span className="block text-xs text-mute">{t(`pay.scenario.${s}.hint`)}</span></span>
-                  </label>
-                ))}
-              </fieldset>
               {fail && (
                 <div className="space-y-2">
-                  <Notice kind="bad"><strong>{t('pay.failedTitle')}</strong> {t('pay.failedText')}</Notice>
+                  <Notice kind="bad"><strong>{t('pay.failedTitle')}</strong> {t(`pay.decline.${fail}`)} {t('pay.failedText')}</Notice>
                 </div>
               )}
               {err && <Notice kind="bad">{err}</Notice>}

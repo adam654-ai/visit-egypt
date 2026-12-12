@@ -200,6 +200,17 @@ function lookupInternal(db: SeedDb, rawCode: string): LookupResult {
 const wait = <T,>(fn: () => T, ms = 120): Promise<T> =>
   new Promise((resolve, reject) => setTimeout(() => { try { resolve(fn()); } catch (e) { reject(e); } }, ms));
 
+/** Wallet numbers whose last four digits match a rule are declined, so the outcome comes from what the customer enters. */
+const WALLET_DECLINES: Record<string, string> = {
+  '0000': 'wallet_not_registered',
+  '1111': 'insufficient_balance',
+  '2222': 'daily_limit',
+  '3333': 'wallet_blocked',
+};
+function walletDecline(phone: string): string | null {
+  return WALLET_DECLINES[phone.slice(-4)] ?? null;
+}
+
 export class LocalStorageRepository implements VisitEgyptRepository {
   readonly mode = 'demo' as const;
 
@@ -358,7 +369,7 @@ export class LocalStorageRepository implements VisitEgyptRepository {
     }), 300);
   }
 
-  payBookingDemo(bookingId: string, scenario: 'success' | 'failure') {
+  payBookingDemo(bookingId: string, wallet: { provider: string; phone: string }) {
     return wait(() => tx((db) => {
       expireStale(db);
       const u = requireUser(db);
@@ -368,13 +379,14 @@ export class LocalStorageRepository implements VisitEgyptRepository {
       if (b.status === 'expired') throw new RepoError('hold_expired', 'The booking hold expired, please book again');
       if (b.status !== 'pending') throw new RepoError('not_payable', `Booking is ${b.status}, it cannot be paid`);
       const ts = nowISO();
-      if (scenario === 'failure') {
+      const decline = walletDecline(wallet.phone);
+      if (decline) {
         const pay: Payment = {
           id: uuid(), booking_id: b.id, user_id: u.id, provider: 'demo_simulation', provider_ref: newProviderRef(), is_simulated: true,
-          status: 'failed', amount: b.total_amount, currency: b.currency, failure_reason: 'The wallet payment was declined', paid_at: null, created_at: ts, updated_at: ts,
+          status: 'failed', amount: b.total_amount, currency: b.currency, failure_reason: decline, paid_at: null, created_at: ts, updated_at: ts,
         };
         db.payments.push(pay);
-        return { status: 'failed' as const, payment: clone(pay), failure_reason: pay.failure_reason! };
+        return { status: 'failed' as const, payment: clone(pay), failure_code: decline };
       }
       const pay: Payment = {
         id: uuid(), booking_id: b.id, user_id: u.id, provider: 'demo_simulation', provider_ref: newProviderRef(), is_simulated: true,
