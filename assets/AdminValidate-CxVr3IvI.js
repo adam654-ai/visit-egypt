@@ -1,1 +1,0 @@
-import{ValidatePanel as e}from"./Validate-BgRa-Gsj.js";import{b as t,v as n}from"./index-C8yTS_fN.js";var r=t();function i(){let{t}=n();return(0,r.jsxs)(`div`,{children:[(0,r.jsx)(`p`,{className:`mb-4 text-mute`,children:t(`validate.sub`)}),(0,r.jsx)(e,{})]})}export{i as default};

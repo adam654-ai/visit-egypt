@@ -1,1 +1,0 @@
-import{b as e,t,v as n}from"./index-C8yTS_fN.js";var r=e();function i({status:e}){let{t:i}=n();return(0,r.jsx)(`span`,{className:`chip ${t[e]}`,children:i(`status.${e}`)})}export{i as t};
