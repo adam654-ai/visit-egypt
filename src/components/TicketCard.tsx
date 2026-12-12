@@ -30,6 +30,7 @@ export function TicketCard({ booking, ticket, index, large }: { booking: Booking
           {!large && <Link to={`/tickets/${ticket.id}`} className="inline-block pt-1 text-sm text-gold hover:underline">{t('ticket.open')} →</Link>}
         </div>
       </div>
+      {large && <p className="border-t border-line bg-bg/50 px-4 py-2 text-center text-xs text-mute">{t('ticket.notOfficial')}</p>}
     </div>
   );
 }

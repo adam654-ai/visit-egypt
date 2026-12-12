@@ -6,6 +6,7 @@ import { useErrorText } from '../hooks/useErrorText';
 import { useI18n } from '../context/I18nContext';
 import { EmptyState, ErrorState, Notice, Spinner } from '../components/States';
 import type { PaymentScenario } from '../types';
+import { EGYPT_MOBILE_RE, WALLET_PROVIDERS } from '../config/app';
 
 function useCountdown(iso: string | null | undefined) {
   const [left, setLeft] = useState(() => (iso ? Math.max(0, new Date(iso).getTime() - Date.now()) : 0));
@@ -26,6 +27,8 @@ export default function Checkout() {
   const nav = useNavigate();
   const { data: b, loading, error, reload } = useAsync(() => repo.getBooking(bookingId), [bookingId]);
   const [scenario, setScenario] = useState<PaymentScenario>('success');
+  const [provider, setProvider] = useState<string>(WALLET_PROVIDERS[0]);
+  const [phone, setPhone] = useState('');
   const [busy, setBusy] = useState(false);
   const [fail, setFail] = useState<string | null>(null);
   const [err, setErr] = useState('');
@@ -46,6 +49,7 @@ export default function Checkout() {
 
   async function pay() {
     if (!b) return;
+    if (!EGYPT_MOBILE_RE.test(phone)) { setErr(t('pay.badPhone')); return; }
     setBusy(true); setErr(''); setFail(null);
     try {
       const r = await repo.payBookingDemo(b.id, scenario);
@@ -62,7 +66,7 @@ export default function Checkout() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
       <h1 className="font-display text-3xl">{t('pay.title')}</h1>
-      <div className="mt-4"><Notice kind="warn"><strong>{t('pay.simBadge')}</strong> {t('pay.simText')}</Notice></div>
+      <div className="mt-4"><Notice kind="info">{t('pay.note')}</Notice></div>
 
       <div className="mt-6 grid gap-6 md:grid-cols-5">
         <section className="card space-y-4 p-5 md:col-span-3">
@@ -76,6 +80,19 @@ export default function Checkout() {
           ) : (
             <>
               <div className="flex items-center justify-between text-sm"><span className="text-mute">{t('pay.holdLeft')}</span><span className="font-mono text-lg text-gold" aria-live="off">{mm}:{ss}</span></div>
+              <div className="space-y-3">
+                <div>
+                  <label className="label" htmlFor="provider">{t('pay.provider')}</label>
+                  <select id="provider" className="input" value={provider} onChange={(e) => setProvider(e.target.value)} disabled={busy}>
+                    {WALLET_PROVIDERS.map((w) => <option key={w} value={w}>{w}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="label" htmlFor="walletPhone">{t('pay.phone')}</label>
+                  <input id="walletPhone" type="tel" inputMode="numeric" dir="ltr" maxLength={11} className="input" placeholder="01X XXXX XXXX" value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^0-9]/g, '').slice(0, 11))} disabled={busy} />
+                  <p className="mt-1 text-xs text-mute">{t('pay.phoneHint')}</p>
+                </div>
+              </div>
               <fieldset className="space-y-2">
                 <legend className="mb-1 text-sm font-semibold text-gold">{t('pay.scenario')}</legend>
                 {(['success', 'failure'] as const).map((s) => (
@@ -85,7 +102,6 @@ export default function Checkout() {
                   </label>
                 ))}
               </fieldset>
-              <p className="text-xs text-mute">{t('pay.noCardData')}</p>
               {fail && (
                 <div className="space-y-2">
                   <Notice kind="bad"><strong>{t('pay.failedTitle')}</strong> {t('pay.failedText')}</Notice>
@@ -110,7 +126,6 @@ export default function Checkout() {
             {Object.values(counts).map((c) => <li key={(c.name as { category_code: string }).category_code} className="flex justify-between"><span>{num(c.n)} × {l(c.name, 'category_name')}</span><span>{money(c.n * c.price, b.currency)}</span></li>)}
           </ul>
           <div className="flex items-center justify-between border-t border-line pt-3"><span className="text-mute">{t('book.total')}</span><span className="font-display text-2xl text-gold">{money(b.total_amount, b.currency)}</span></div>
-          <p className="text-xs text-mute">{t('pay.notCharged')}</p>
         </aside>
       </div>
     </div>

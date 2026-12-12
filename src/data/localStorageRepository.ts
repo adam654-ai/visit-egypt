@@ -371,7 +371,7 @@ export class LocalStorageRepository implements VisitEgyptRepository {
       if (scenario === 'failure') {
         const pay: Payment = {
           id: uuid(), booking_id: b.id, user_id: u.id, provider: 'demo_simulation', provider_ref: newProviderRef(), is_simulated: true,
-          status: 'failed', amount: b.total_amount, currency: b.currency, failure_reason: 'Simulated card decline', paid_at: null, created_at: ts, updated_at: ts,
+          status: 'failed', amount: b.total_amount, currency: b.currency, failure_reason: 'The wallet payment was declined', paid_at: null, created_at: ts, updated_at: ts,
         };
         db.payments.push(pay);
         return { status: 'failed' as const, payment: clone(pay), failure_reason: pay.failure_reason! };
